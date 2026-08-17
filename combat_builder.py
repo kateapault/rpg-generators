@@ -5,7 +5,8 @@ from tables.combat_crs import single_pc_crs, duo_pc_crs
 import tables.enemy_lists
 
 enemy_lists = {
-    "undead": tables.enemy_lists.undead
+    "undead": tables.enemy_lists.undead,
+    "coastal": tables.enemy_lists.coastal,
 }
 
 
@@ -37,6 +38,6 @@ def build_encounter(player_level, difficulty, enemy_set="undead", two_pcs=False)
         enemy = enemy_options[0]
         if len(enemy_options) > 1:
             enemy = enemy_options[randint(0,len(enemy_options)-1)]
-        combat += f"{element['Num']} {enemy} &"
+        combat += f"{element['Num']} {enemy} & "
 
-    return combat[:-2]
+    return combat[:-3]
